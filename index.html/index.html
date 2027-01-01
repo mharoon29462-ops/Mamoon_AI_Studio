@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAMOON AI STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b14;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:35px;
+}
+.logo{font-size:21px;font-weight:bold;color:#a78bfa}
+.tag{font-size:11px;color:#aaa;margin-top:5px}
+.card{
+ max-width:650px;margin:auto;background:#111725;
+ border:1px solid #273149;border-radius:18px;
+ padding:22px;
+}
+h1{font-size:27px;margin-bottom:8px}
+.sub{color:#9ba6bb;font-size:14px;line-height:1.5}
+.tabs{display:flex;gap:10px;margin:25px 0}
+.tabs button{
+ flex:1;padding:13px;border-radius:10px;
+ border:1px solid #303b52;background:#192235;
+ color:white;cursor:pointer;
+}
+.tabs button.active{background:#7546e8;border-color:#7546e8}
+label{display:block;margin:20px 0 10px;font-weight:bold}
+textarea{
+ width:100%;height:125px;background:#090f1c;
+ color:white;border:1px solid #344158;
+ border-radius:12px;padding:14px;
+ resize:vertical;font-size:15px;
+}
+input[type=file]{
+ width:100%;padding:13px;background:#090f1c;
+ border:1px solid #344158;border-radius:10px;color:#bbb;
+}
+input[type=range]{width:100%;accent-color:#a78bfa}
+.duration{display:flex;justify-content:space-between;color:#c5b5ff}
+.generate{
+ width:100%;padding:16px;margin-top:25px;
+ background:linear-gradient(100deg,#7546e8,#a855f7);
+ color:white;border:0;border-radius:12px;
+ font-size:17px;font-weight:bold;cursor:pointer;
+}
+#status{color:#c5b5ff;text-align:center;margin-top:18px}
+#preview{width:100%;margin-top:15px;border-radius:12px;display:none}
+footer{text-align:center;color:#68738a;font-size:12px;margin:25px}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">✦ MAMOON AI STUDIO</div>
+  <div class="tag">YOUR PERSONAL AI VIDEO CREATOR</div>
+ </div>
+ <div>● STUDIO</div>
+</header>
+
+<div class="card">
+ <h1>Create your video ✨</h1>
+ <p class="sub">Turn your imagination into cinematic AI videos.</p>
+
+ <div class="tabs">
+  <button class="active" id="textTab" onclick="setMode('text')">Text to Video</button>
+  <button id="imageTab" onclick="setMode('image')">Image to Video</button>
+ </div>
+
+ <label>Describe your video</label>
+ <textarea id="prompt" placeholder="Describe your video in detail..."></textarea>
+
+ <div id="upload" style="display:none">
+  <label>Upload your image</label>
+  <input type="file" id="photo" accept="image/*">
+  <img id="preview">
+ </div>
+
+ <label>Video Duration</label>
+ <div class="duration">
+  <span>2 seconds</span>
+  <strong id="duration">10 seconds</strong>
+  <span>30 seconds</span>
+ </div>
+ <input type="range" min="2" max="30" value="10" id="seconds"
+ oninput="document.getElementById('duration').innerText=this.value+' seconds'">
+
+ <label>Video Quality</label>
+ <select id="quality" style="width:100%;padding:13px;background:#090f1c;color:white;border:1px solid #344158;border-radius:10px">
+  <option>Standard</option>
+  <option>High Quality</option>
+  <option>Ultra HD (if supported)</option>
+ </select>
+
+ <button class="generate" onclick="generate()">✦ Generate Video</button>
+ <div id="status">Your creative studio is ready.</div>
+</div>
+
+<footer>MAMOON AI STUDIO • PERSONAL VIDEO WORKSPACE</footer>
+
+<script>
+let mode='text';
+
+function setMode(m){
+ mode=m;
+ document.getElementById('upload').style.display=m==='image'?'block':'none';
+ document.getElementById('textTab').classList.toggle('active',m==='text');
+ document.getElementById('imageTab').classList.toggle('active',m==='image');
+}
+
+document.getElementById('photo').addEventListener('change',function(){
+ const file=this.files[0];
+ if(file){
+  const preview=document.getElementById('preview');
+  preview.src=URL.createObjectURL(file);
+  preview.style.display='block';
+ }
+});
+
+function generate(){
+ const prompt=document.getElementById('prompt').value.trim();
+ const photo=document.getElementById('photo').files[0];
+ if(!prompt){
+  alert('Please enter your video prompt.');
+  return;
+ }
+ if(mode==='image'&&!photo){
+  alert('Please upload an image first.');
+  return;
+ }
+ document.getElementById('status').innerText=
+ 'Interface ready! Connect a real AI video generation engine to generate videos.';
+}
+</script>
+</body>
+</html>
